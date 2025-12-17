@@ -1,25 +1,49 @@
-(function(window, undefined){
-    
-    window.Asc.plugin.init = function() {
+(function (window, undefined) {
+
+    window.Asc.plugin.init = function () {
         console.log("Plugin initialized");
     };
-    
-    window.Asc.plugin.button = function(id) {};
-    
-    function downloadFile(format) {
-        window.Asc.plugin.executeMethod("GetFileToDownload", [format], function(result) {
-            if (result && result.url) {
-                console.log("Download URL:", result.url);
-                window.open(result.url, '_blank');
-            } else if (result && result.error) {
-                console.error("Error:", result.error);
+
+    window.Asc.plugin.button = function (id) { };
+
+    async function downloadFile(format) {
+
+        return new Promise((resolve, reject) => {
+            let callbackInvoked = false;
+            // Устанавливаем таймаут 10 сек, иначе исполнение зависает
+            const timeoutId = setTimeout(() => {
+                if (!callbackInvoked) {
+                    console.error('[FileDownloader] таймаут ожидания вызова callback-функции');
+                    reject(new Error('ERROR_CALLBACK_FAILED'));
+                } else {
+                    console.error('[FileDownloader] таймаут во время выполнения callback-функции');
+                    reject(new Error('ERROR_TIMEOUT'));
+                }
+            }, 10000);
+
+            try {
+                window.Asc.plugin.executeMethod("GetFileToDownload", [format], function (resultUrl) {
+                    callbackInvoked = true;
+                    if (resultUrl) {
+                        console.log("Download URL:", resultUrl);
+                        window.open(resultUrl, '_blank');
+                    } else {
+                        console.error("Error: не сформирован URL");
+                    }
+                    clearTimeout(timeoutId);
+                    resolve(result);
+                });
+            } catch (error) {
+                console.error('[FileDownloader] SDK internal error during get current document:', error);
+                reject(new Error('ERROR_GET_CURRENT_DOCUMENT_SDK_INTERNAL'));
             }
         });
     }
-    
+
     // Привязка к кнопке
-    document.getElementById('btn-pdf').addEventListener('click', function() {
-        downloadFile('pdf');
+    document.getElementById('btn-pdf').addEventListener('click', async function () {
+        let url = await downloadFile('pdf');
+        console.log('URL для скачивания:', url)
     });
-    
+
 })(window, undefined);

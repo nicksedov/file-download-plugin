@@ -1,7 +1,30 @@
 {
   "name": "File Download Plugin",
-  "guid" : "asc.{21b4aba0-fe68-4228-abdc-381886ec4954}",
-  "version": "1.0",  
-  "url": "index.html",
-  "isVisual": true
+  "guid": "asc.{21b4aba0-fe68-4228-abdc-381886ec4954}",
+  "version": "1.0",
+  "variations": [
+    {
+      "description": "File Download Plugin",
+      "url": "index.html",
+      "icons": [
+        "resources/img/icon.png",
+        "resources/img/icon@2x.png"
+      ],
+      "EditorsSupport": ["cell"],
+      "initDataType": "text",
+      "initData": "",
+      "isDisplayedInViewer": false,
+      "isInsideMode": true,
+      "isModal": false,
+      "isCustomWindow": false,
+      "isSystem": false,
+      "isUpdateOleOnResize": false,
+      "isViewer": false,
+      "isVisual": true,      
+      "size": [
+        500,
+        250
+      ]
+    }
+  ]
 }
