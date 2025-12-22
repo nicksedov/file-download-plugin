@@ -15,7 +15,7 @@
                  * @param {string[]} fieldsToSkip - Поля, которые нужно пропустить
                  */
                 function cleanCircularReferences(obj, visited = new Set(), fieldsToSkip = [
-                    '[[Prototype]]', 'FontLoader', 'Api', 'Worksheet', 'Range']) {
+                    'FontLoader', 'Api', 'Worksheet', 'Range']) {
                     if (obj === null || typeof obj !== 'object') {
                         return obj;
                     }
@@ -75,9 +75,14 @@
                     // [https://support.r7-office.ru/category/using-api-document-builder/api-tables/api-api-tablic/](https://support.r7-office.ru/category/using-api-document-builder/api-tables/api-api-tablic/)
                     let oWorksheet = Api.GetActiveSheet();
                     let oRange = oWorksheet.GetUsedRange();
+                    var result = {};
+                    result.set("range", oRange.GetAddress(true, true, "xlA1", false));
                     var oAreas = oRange.GetAreas();
                     var areasCount = oAreas.GetCount();
-                    for (areasCount)
+                    for (let i = 0; i < areasCount; i++) {
+                        let oArea = oRange.getItem(i);
+                        result.set("areas", oArea);
+                    }
                     
                     // Предобработка объекта для удаления циклических ссылок
                     //const cleanedRange = cleanCircularReferences(oRange);
