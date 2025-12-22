@@ -75,13 +75,15 @@
                     // [https://support.r7-office.ru/category/using-api-document-builder/api-tables/api-api-tablic/](https://support.r7-office.ru/category/using-api-document-builder/api-tables/api-api-tablic/)
                     let oWorksheet = Api.GetActiveSheet();
                     let oRange = oWorksheet.GetUsedRange();
-                    var result = {};
-                    result.set("range", oRange.GetAddress(true, true, "xlA1", false));
+                    let addr = oRange.GetAddress(true, true, "xlA1", false);
+                    let result = {};
+                    result.range = addr;
+                    result.areas = [];
                     var oAreas = oRange.GetAreas();
                     var areasCount = oAreas.GetCount();
                     for (let i = 0; i < areasCount; i++) {
-                        let oArea = oRange.getItem(i);
-                        result.set("areas", oArea);
+                        let oArea = oAreas.GetItem(i);
+                        result.areas.push(oArea);
                     }
                     
                     // Предобработка объекта для удаления циклических ссылок
