@@ -11,8 +11,7 @@
         "resources/img/icon@2x.png"
       ],
       "EditorsSupport": ["cell"],
-      "initDataType": "text",
-      "initData": "",
+      "initDataType": "none",
       "isDisplayedInViewer": false,
       "isInsideMode": true,
       "isModal": false,
@@ -22,7 +21,7 @@
       "isViewer": false,
       "isVisual": true,      
       "size": [
-        500,
+        400,
         250
       ]
     }

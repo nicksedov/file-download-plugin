@@ -1,6 +1,9 @@
 (function (window, undefined) {
 
-    window.Asc.plugin.init = function () {
+    window.Asc.plugin.init = function (initData) {
+        if (initData) {
+            console.log("Init data:", initData);
+        }    
         console.log("Plugin initialized");
     };
 
@@ -41,6 +44,11 @@
     }
 
     // Привязка к кнопке
+    document.getElementById('btn-xlsx').addEventListener('click', async function () {
+        let url = await downloadFile('xlsx');
+        console.log('URL для скачивания:', url)
+    });
+
     document.getElementById('btn-pdf').addEventListener('click', async function () {
         let url = await downloadFile('pdf');
         console.log('URL для скачивания:', url)
